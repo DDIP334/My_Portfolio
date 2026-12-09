@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dipesh | Computer Engineering Student</title>
+  <meta name="description" content="Portfolio of Dipesh, a Bachelor of Computer Engineering (BCT) student at Khwopa College of Engineering, Nepal.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="progress" aria-hidden="true"></div>
+
+  <header class="nav" id="navbar">
+    <a class="logo" href="#top">&lt;Dipesh /&gt;</a>
+
+    <nav id="menu" aria-label="Primary navigation">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#gallery">Moments</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <span class="time-pill" title="Current local time in Nepal">
+        <span class="dot-mini" aria-hidden="true"></span>
+        <span id="npt-time">NPT --:--</span>
+      </span>
+      <button id="open-resume" class="btn-sm" type="button">Resume</button>
+      <button id="theme" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch theme">◐</button>
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <div class="status-row">
+          <p class="status"><span class="dot" aria-hidden="true"></span> <span id="hero-status">Open to internships &amp; projects</span></p>
+          <span class="loc-tag">Kathmandu Valley, Nepal</span>
+        </div>
+
+        <h1>Hi, I'm Dipesh.<br>I <span id="typed"></span><span class="cursor" aria-hidden="true">|</span></h1>
+
+        <p class="lead">
+          Computer Engineering (BCT) student at Khwopa College of Engineering, Nepal. I work across data science, algorithms, computer graphics, and microprocessor systems.
+        </p>
+
+        <div class="actions">
+          <a class="btn" href="#projects">View Projects</a>
+          <button id="hero-resume-btn" class="btn ghost" type="button">Resume / CV</button>
+        </div>
+
+        <div class="socials">
+          <a id="link-github" href="https://github.com/dipesh" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a id="link-linkedin" href="https://linkedin.com/in/dipesh" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <button id="copy-mail" class="linklike" type="button">Copy email</button>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="photo-card">
+          <div class="photo-frame">
+            <img id="hero-photo" src="assets/photos/dipesh-outdoors.jpg" alt="Portrait of Dipesh outdoors among pine trees">
+            <div class="photo-caption-bar">
+              <span id="hero-photo-label">Pine Trail Portrait</span>
+              <button id="open-hero-lightbox" class="mini-expand" type="button" aria-label="View full photo">⤢</button>
+            </div>
+          </div>
+
+          <div class="portrait-switcher" aria-label="Switch portrait photo">
+            <button class="dot-switch active" type="button" data-photo-idx="0" aria-label="Outdoor pine trail portrait"></button>
+            <button class="dot-switch" type="button" data-photo-idx="1" aria-label="Traditional attire portrait"></button>
+            <button class="dot-switch" type="button" data-photo-idx="2" aria-label="Candid portrait"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section reveal">
+      <div class="sec-head">
+        <span class="eyebrow">01 · Overview</span>
+        <h2>About</h2>
+      </div>
+
+      <div class="about-grid">
+        <div>
+          <div id="about-bio" class="about-text"></div>
+          <div id="about-stats" class="stats"></div>
+        </div>
+
+        <div class="terminal" aria-label="Interactive profile inspector">
+          <div class="bar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span>dipesh@kce:~</span>
+            <div class="term-tabs" role="tablist" aria-label="Profile files">
+              <button class="term-tab active" role="tab" aria-selected="true" data-tab="profile.json" type="button">profile.json</button>
+              <button class="term-tab" role="tab" aria-selected="false" data-tab="coursework.txt" type="button">coursework.txt</button>
+              <button class="term-tab" role="tab" aria-selected="false" data-tab="mindset.md" type="button">mindset.md</button>
+            </div>
+          </div>
+          <pre id="term-output"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section reveal">
+      <div class="sec-head row-head">
+        <div>
+          <span class="eyebrow">02 · Capabilities</span>
+          <h2>Skills</h2>
+        </div>
+        <div class="filters" id="skill-filters" role="group" aria-label="Filter skills">
+          <button class="active" data-sf="all" type="button">All</button>
+          <button data-sf="algo" type="button">DSA &amp; Web</button>
+          <button data-sf="data" type="button">Data &amp; Math</button>
+          <button data-sf="systems" type="button">Graphics &amp; Hardware</button>
+        </div>
+      </div>
+
+      <div id="skills-grid" class="skills"></div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section reveal">
+      <div class="sec-head row-head">
+        <div>
+          <span class="eyebrow">03 · Selected Work</span>
+          <h2>Projects</h2>
+        </div>
+        <label class="search-box" aria-label="Search projects">
+          <span aria-hidden="true">⌕</span>
+          <input id="project-search" type="search" placeholder="Search title or tech...">
+        </label>
+      </div>
+
+      <div class="filters-bar">
+        <div class="filters" id="project-filters" role="group" aria-label="Filter projects">
+          <button class="active" data-pf="all" type="button">All</button>
+          <button data-pf="data" type="button">Data &amp; Numerical</button>
+          <button data-pf="algo" type="button">Algorithms</button>
+          <button data-pf="systems" type="button">Graphics &amp; Systems</button>
+        </div>
+        <span id="project-count" class="count-label"></span>
+      </div>
+
+      <div id="projects-grid" class="projects"></div>
+    </section>
+
+    <!-- MOMENTS / GALLERY -->
+    <section id="gallery" class="section reveal">
+      <div class="sec-head row-head">
+        <div>
+          <span class="eyebrow">04 · Personal</span>
+          <h2>Moments &amp; Journey</h2>
+        </div>
+        <div class="filters" id="gallery-filters" role="group" aria-label="Filter photos">
+          <button class="active" data-gf="all" type="button">All (5)</button>
+          <button data-gf="recent" type="button">Recent (3)</button>
+          <button data-gf="childhood" type="button">Childhood (2)</button>
+        </div>
+      </div>
+
+      <p class="section-intro">
+        Snapshots outside the classroom and code editor. Click any photo to open it full screen.
+      </p>
+
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section reveal">
+      <div class="sec-head">
+        <span class="eyebrow">05 · Get In Touch</span>
+        <h2>Contact</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-person">
+            <img src="assets/photos/dipesh-portrait.jpg" alt="Portrait of Dipesh" loading="lazy">
+            <div>
+              <h3>Let's connect</h3>
+              <p>Open to software or data internships, collaborations, and student projects.</p>
+            </div>
+          </div>
+
+          <ul class="contact-list">
+            <li>
+              <span class="c-label">Email</span>
+              <div class="c-val">
+                <a id="contact-email-link" href="mailto:dipesh@example.com">dipesh@example.com</a>
+                <button id="copy-mail-2" class="pill-btn" type="button">Copy</button>
+              </div>
+            </li>
+            <li>
+              <span class="c-label">GitHub</span>
+              <a id="contact-github-link" href="https://github.com/dipesh" target="_blank" rel="noopener noreferrer">github.com/dipesh ↗</a>
+            </li>
+            <li>
+              <span class="c-label">LinkedIn</span>
+              <a id="contact-linkedin-link" href="https://linkedin.com/in/dipesh" target="_blank" rel="noopener noreferrer">linkedin.com/in/dipesh ↗</a>
+            </li>
+            <li>
+              <span class="c-label">Location</span>
+              <span>Bhaktapur / Kathmandu, Nepal</span>
+            </li>
+          </ul>
+        </div>
+
+        <form id="form" class="contact-form" novalidate>
+          <div class="form-row">
+            <label>
+              <span>Name</span>
+              <input id="f-name" type="text" placeholder="Your name" required autocomplete="name">
+            </label>
+            <label>
+              <span>Email</span>
+              <input id="f-email" type="email" placeholder="you@domain.com" required autocomplete="email">
+            </label>
+          </div>
+
+          <label>
+            <span>Topic</span>
+            <select id="f-topic">
+              <option value="Internship Opportunity">Internship Opportunity</option>
+              <option value="Project Collaboration">Project Collaboration</option>
+              <option value="Data / Software Inquiry">Data / Software Inquiry</option>
+              <option value="General Hello">General Hello</option>
+            </select>
+          </label>
+
+          <label>
+            <span class="label-split">Message <small id="msg-chars">0 / 500</small></span>
+            <textarea id="f-msg" rows="4" maxlength="500" placeholder="Write a short message..." required></textarea>
+          </label>
+
+          <p id="f-err" class="err" role="alert"></p>
+
+          <div class="form-actions">
+            <button class="btn" type="submit">Send via Email App</button>
+            <button id="copy-draft" class="btn ghost" type="button">Copy Message</button>
+          </div>
+          <p id="f-status" class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>© <span id="year"></span> Dipesh · Computer Engineering Portfolio</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <button id="top-btn" class="icon-btn" type="button" aria-label="Back to top">↑</button>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div id="project-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="modal-backdrop" data-close-modal="project-modal"></div>
+    <div class="modal-panel">
+      <button class="modal-close icon-btn" type="button" data-close-modal="project-modal" aria-label="Close project details">✕</button>
+      <div id="pm-banner" class="pm-banner"></div>
+      <div class="pm-body">
+        <span id="pm-badge" class="pm-badge"></span>
+        <h3 id="pm-title"></h3>
+        <p id="pm-desc" class="pm-desc"></p>
+
+        <div class="pm-columns">
+          <div>
+            <h4>Problem</h4>
+            <p id="pm-problem"></p>
+          </div>
+          <div>
+            <h4>Approach</h4>
+            <p id="pm-solution"></p>
+          </div>
+        </div>
+
+        <h4>Key Highlights</h4>
+        <ul id="pm-highlights" class="pm-list"></ul>
+
+        <h4>Tech Stack</h4>
+        <ul id="pm-stack" class="stack"></ul>
+
+        <div id="pm-links" class="pm-links"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHOTO LIGHTBOX MODAL -->
+  <div id="lightbox" class="modal lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="modal-backdrop" data-close-modal="lightbox"></div>
+    <div class="lb-panel">
+      <button class="modal-close icon-btn" type="button" data-close-modal="lightbox" aria-label="Close photo viewer">✕</button>
+      <button id="lb-prev" class="lb-nav lb-prev icon-btn" type="button" aria-label="Previous photo">‹</button>
+      <figure class="lb-figure">
+        <img id="lb-img" src="" alt="">
+        <figcaption>
+          <div class="lb-meta">
+            <span id="lb-tag" class="pm-badge"></span>
+            <span id="lb-counter" class="lb-counter"></span>
+          </div>
+          <h3 id="lb-title"></h3>
+          <p id="lb-caption"></p>
+        </figcaption>
+      </figure>
+      <button id="lb-next" class="lb-nav lb-next icon-btn" type="button" aria-label="Next photo">›</button>
+    </div>
+  </div>
+
+  <!-- RESUME / CV MODAL -->
+  <div id="resume-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="rm-title">
+    <div class="modal-backdrop" data-close-modal="resume-modal"></div>
+    <div class="modal-panel resume-panel">
+      <div class="resume-toolbar no-print">
+        <span class="eyebrow">Curriculum Vitae</span>
+        <div class="resume-toolbar-actions">
+          <button id="print-resume" class="btn-sm" type="button">Print / Save PDF</button>
+          <button class="icon-btn" type="button" data-close-modal="resume-modal" aria-label="Close resume preview">✕</button>
+        </div>
+      </div>
+
+      <div class="resume-sheet" id="resume-sheet">
+        <div class="rs-header">
+          <img src="assets/photos/dipesh-outdoors.jpg" alt="Dipesh">
+          <div>
+            <h3 id="rm-title">Dipesh</h3>
+            <p class="rs-role">Bachelor of Computer Engineering (BCT) Student</p>
+            <p class="rs-sub">Khwopa College of Engineering, Nepal · <span id="rs-email">dipesh@example.com</span></p>
+          </div>
+        </div>
+
+        <div class="rs-grid">
+          <section>
+            <h4>Profile</h4>
+            <p>Computer Engineering student passionate about applying data science, algorithms, numerical computation, and systems programming to build practical, reliable software.</p>
+
+            <h4>Education</h4>
+            <p><strong>Bachelor of Computer Engineering (BCT)</strong><br>Khwopa College of Engineering, Bhaktapur, Nepal (In Progress)</p>
+
+            <h4>Selected Projects</h4>
+            <ul id="rs-projects"></ul>
+          </section>
+
+          <aside>
+            <h4>Technical Skills</h4>
+            <ul id="rs-skills"></ul>
+
+            <h4>Core Coursework</h4>
+            <ul>
+              <li>Data Structures &amp; Algorithms</li>
+              <li>Numerical Methods</li>
+              <li>Computer Graphics (OpenGL)</li>
+              <li>Microprocessors (8085 / 8086)</li>
+              <li>Instrumentation &amp; Systems</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
